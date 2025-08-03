@@ -1,0 +1,41 @@
+services:
+  server: 
+    ports:
+      - 5050:5050
+    environment:
+      - NODE_ENV=production
+      - PORT=5050
+      - DATABASE=mongodb+srv://dineshkumarbasuri8:kiQyJAG2kIlVykvA@cluster0.jmnecsd.mongodb.net/ToDo_App?retryWrites=true&w=majority&appName=Cluster0
+    networks:
+      - mern-network
+    depends_on:
+      - mongodb
+    build: ./server
+    
+  client:
+    ports:
+      - 3100:3100
+    environment:
+      - PORT=3100
+      - NODE_ENV=production
+      - REACT_APP_SERVER_URL=http://localhost:5050
+    networks:
+      - mern-network
+    depends_on:
+      - server
+    build: ./client
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - 27017:27017
+    volumes:
+      - mern-data:/data/db
+
+networks:
+  mern-network:
+    driver: bridge    
+  
+volumes:
+  mern-data:
+    driver: local 
